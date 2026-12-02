@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christophe · Sites pour artisans</title>
+<meta name="description" content="Création de sites vitrines pour artisans et commerçants. Maquette de votre page d'accueil offerte, prix annoncé dès le départ : 400 à 700 €.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: énergique et direct, du punch sans esbroufe — un jeune qui bosse dur pour les gens de métier.
+   IDEA: la nuit à l'atelier — fond anthracite, lueurs rouges en mouvement, et le site qui s'allume comme une enseigne.
+   PICTURE: un artisan en photo, son futur site et son téléphone posés devant, qui suivent la souris.
+   COLOUR and TYPE: anthracite #0f1013, rouge #e11d3c / #c8102e en dégradé, blanc, gris pierre ; Archivo 800 + Inter.
+   LAYOUT: héros sombre plein écran, bandeau rouge défilant, bandes claires et sombres qui alternent. */
+:root{--red:#e11d3c;--red2:#c8102e;--red3:#8f0b22;--ink:#16171b;--ink2:#3a3d44;--mute:#6b6f78;--soft:#f4f2ee;--line:#e6e2da;--dark:#0f1013;--dark2:#17181d;--grad:linear-gradient(100deg,#ff4d6a,#e11d3c 45%,#c8102e)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-2px}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-1.2px}
+h3{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.2px}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(72px,10vw,128px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red2);font-weight:600;font-size:14px;margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad)}
+.lead{color:var(--ink2);font-size:18px;max-width:58ch;margin-top:18px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.p{background:var(--grad);color:#fff;box-shadow:0 10px 30px -8px rgba(225,29,60,.65)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(225,29,60,.8)}
+.btn.p::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn.g{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.g:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:3px solid #ff8fa0;outline-offset:3px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+nav.on{background:rgba(15,16,19,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Archivo,sans-serif;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:-.3px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 6px 18px -4px rgba(225,29,60,.7)}
+.nl{color:rgba(255,255,255,.78);text-decoration:none;font-size:15px;font-weight:500;position:relative}
+.nl::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--grad);transition:right .25s}
+.nl:hover{color:#fff}.nl:hover::after{right:0}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){.nl{display:none}}
+@media(max-width:440px){.logo span{display:none}}
+/* hero */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;padding:150px 0 110px;min-height:100vh;display:flex;align-items:center}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.75;pointer-events:none}
+.g1{width:620px;height:620px;background:radial-gradient(circle,#e11d3c,transparent 65%);left:-180px;top:-160px;animation:drift1 16s ease-in-out infinite alternate}
+.g2{width:520px;height:520px;background:radial-gradient(circle,#ff4d6a,transparent 65%);right:-140px;top:20%;animation:drift2 19s ease-in-out infinite alternate;opacity:.5}
+.g3{width:700px;height:700px;background:radial-gradient(circle,#5a0a1a,transparent 65%);left:30%;bottom:-420px;animation:drift1 22s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(160px,120px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-180px,-80px) scale(.9)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 16px 7px 8px;font-size:14px;color:rgba(255,255,255,.85);margin-bottom:26px}
+.pill b{background:var(--grad);border-radius:999px;padding:3px 10px;font-size:12px;color:#fff}
+.rot{display:inline-block;position:relative;min-width:6ch}
+.rot .w{display:inline-block}
+.cursor{display:inline-block;width:4px;height:.85em;background:#ff4d6a;margin-left:4px;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{color:rgba(255,255,255,.72)}
+.cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:42px}
+.stats div{border-left:2px solid rgba(255,255,255,.15);padding-left:14px}
+.stats b{display:block;font:800 26px Archivo,sans-serif;letter-spacing:-.5px}
+.stats span{color:rgba(255,255,255,.6);font-size:14px}
+.stage{position:relative;aspect-ratio:1.05/1;perspective:1200px}
+.layer{position:absolute;transition:transform .25s ease-out;will-change:transform}
+.hp{right:0;top:0;width:78%;height:84%;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.7)}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hp::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(15,16,19,.55))}
+.win{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.75)}
+.win .bar{height:28px;background:#f3f2f0;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #e6e2da}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#d5d0c8}
+.win .bar i:first-child{background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:10px;font-size:11px;color:var(--mute);background:#fff;border-radius:6px;padding:2px 10px;flex:1;max-width:200px;white-space:nowrap;overflow:hidden}
+.w1{left:0;bottom:6%;width:64%}
+.phone{right:4%;bottom:-2%;width:23%;border-radius:24px;background:#000;padding:6px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+.phone img{border-radius:19px;width:100%}
+.tag{left:8%;top:6%;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);animation:float 5s ease-in-out infinite}
+.tag i{width:28px;height:28px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-style:normal}
+.tag2{left:auto;right:-2%;top:44%;animation-delay:-2.5s}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:620px;margin-top:20px}.hero{padding-top:120px;min-height:auto}}
+@media(max-width:520px){.tag2{display:none}.stats{gap:20px}}
+/* marquee */
+.marq{background:var(--grad);color:#fff;overflow:hidden;padding:18px 0;transform:skewY(-1.2deg);margin-top:-14px;position:relative;z-index:2;box-shadow:0 20px 40px -20px rgba(200,16,46,.6)}
+.marq .tr{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq span{font:800 clamp(18px,2.2vw,26px) Archivo,sans-serif;letter-spacing:-.3px;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.marq span::after{content:"✦";font-size:.7em;opacity:.7}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:48px}
+.box{border-radius:20px;padding:34px;border:1px solid var(--line);background:var(--soft)}
+.box.next{background:var(--dark);color:#fff;border:0;position:relative;overflow:hidden}
+.box.next::before{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(225,29,60,.55),transparent 65%);filter:blur(20px)}
+.box ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px;position:relative}
+.box li{display:flex;gap:12px}
+.box li b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.box:not(.next) li{color:var(--ink2)}.box:not(.next) li b{background:#e3ded5;color:var(--mute)}
+.box.next li{color:rgba(255,255,255,.85)}.box.next li b{background:var(--grad);color:#fff}
+.box .lbl{font-size:13px;font-weight:600;text-transform:none;color:var(--mute);position:relative}
+.box.next .lbl{color:#ff8fa0}
+.box h3{margin-top:8px;font-size:24px;position:relative}
+@media(max-width:780px){.cmp{grid-template-columns:1fr}}
+/* features */
+.soft{background:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.f{position:relative;background:#fff;border-radius:18px;padding:30px;border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.f::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(225,29,60,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.f:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(200,16,46,.45)}
+.f:hover::before{opacity:1}
+.f .ic{position:relative;width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;margin-bottom:20px;box-shadow:0 10px 24px -8px rgba(225,29,60,.6)}
+.f h3,.f p{position:relative}
+.f p{color:var(--mute);margin-top:8px;font-size:15.5px}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}@media(max-width:600px){.feat{grid-template-columns:1fr}}
+/* demos dark */
+.dark{background:var(--dark);color:#fff;overflow:hidden}
+.dark .lead{color:rgba(255,255,255,.7)}
+.dark .eyebrow{color:#ff8fa0}
+.dark .glow{opacity:.35}
+.demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;margin-top:52px;position:relative}
+.dm{text-decoration:none;display:block;perspective:1000px}
+.dm .win{transition:transform .35s ease-out,box-shadow .35s}
+.dm:hover .win{box-shadow:0 50px 90px -24px rgba(225,29,60,.55)}
+.dm h3{margin-top:24px;font-size:22px}
+.dm p{color:rgba(255,255,255,.65);margin-top:6px}
+.dm .go{display:inline-flex;gap:8px;margin-top:14px;font-weight:600;color:#ff8fa0}
+.dm:hover .go .ar{transform:translateX(4px)}.dm .go .ar{transition:transform .2s}
+@media(max-width:820px){.demos{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+.dark .note{color:rgba(255,255,255,.45)}
+/* photos */
+.pics{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:48px}
+.pics figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.pics img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.pics figure:hover img{transform:scale(1.06)}
+.pics figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,16,19,.6))}
+.pics .a{grid-row:span 2}
+.pics figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font:700 17px Archivo,sans-serif}
+@media(max-width:760px){.pics{grid-template-columns:1fr 1fr;grid-template-rows:280px 180px 180px}.pics .a{grid-column:span 2;grid-row:auto}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px;position:relative}
+.track{position:absolute;left:0;right:0;top:23px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.track.in i{width:100%}
+.s{position:relative;padding-top:68px}
+.s b{position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--red);color:var(--red2);display:grid;place-items:center;font:800 18px Archivo,sans-serif;transition:background .4s,color .4s}
+.track.in~.s b{background:var(--grad);color:#fff;border-color:transparent}
+.s p{color:var(--mute);margin-top:8px;font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.track{display:none}.s b{background:var(--grad);color:#fff;border-color:transparent}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:48px;align-items:stretch}
+.pc{border-radius:22px;padding:36px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;position:relative}
+.pc .nm{font:700 20px Archivo,sans-serif}
+.pc .amt{font:900 clamp(44px,5.4vw,60px)/1 Archivo,sans-serif;letter-spacing:-2px;margin:16px 0 6px;white-space:nowrap}
+.pc .sm{color:var(--mute);font-size:14px}
+.pc ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px;flex:1}
+.pc li{display:flex;gap:10px;font-size:15.5px}
+.pc li::before{content:"✓";color:var(--red);font-weight:800}
+.pc .btn{align-self:flex-start}
+.pc.dk{background:var(--dark);color:#fff;border:0;overflow:hidden;isolation:isolate}
+.pc.dk::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,#ff4d6a 80%,#e11d3c 88%,transparent 100%);animation:spin 5s linear infinite;z-index:-2}
+.pc.dk::after{content:"";position:absolute;inset:2px;border-radius:20px;background:var(--dark2);z-index:-1}
+@keyframes spin{to{transform:rotate(1turn)}}
+.pc.dk .sm{color:rgba(255,255,255,.6)}
+.pc.dk .amt{background:linear-gradient(100deg,#fff 30%,#ff8fa0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{position:absolute;top:22px;right:22px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px}
+@media(max-width:820px){.price{grid-template-columns:1fr}}
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.trust .im{border-radius:22px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.trust .im img{width:100%;height:100%;object-fit:cover}
+.trust .im::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);border-radius:22px}
+@media(max-width:860px){.trust{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font:700 19px Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s;font-style:normal;color:var(--red2);font-size:20px}
+details[open] summary i{transform:rotate(45deg);background:var(--grad);color:#fff;border-color:transparent}
+details p{color:var(--mute);margin-top:12px;max-width:70ch;animation:op .35s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+/* contact */
+.contact{background:var(--dark);color:#fff;overflow:hidden}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.contact .lead{color:rgba(255,255,255,.7)}
+.contact .mail{color:#fff;font-weight:600;word-break:break-all;text-decoration-color:#e11d3c;text-underline-offset:4px}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:30px;display:grid;gap:14px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+label{font-size:14px;font-weight:600;display:grid;gap:6px;color:var(--ink2)}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;background:var(--soft);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(225,29,60,.15)}
+textarea{min-height:110px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:12px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}@media(max-width:520px){.r2{grid-template-columns:1fr}}
+footer{background:var(--dark);color:rgba(255,255,255,.5);padding:30px 0 40px;font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:40}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>C</i><span>Christophe · Sites pour artisans</span></a>
+  <a class="nl" href="#offre">L'offre</a>
+  <a class="nl" href="#exemples">Exemples</a>
+  <a class="nl" href="#tarifs">Tarifs</a>
+  <a class="nl" href="#faq">Questions</a>
+  <a class="btn p" href="#contact">Ma maquette gratuite</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="grid"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill rv"><b>Offert</b>La maquette de votre page d'accueil</span>
+      <h1 class="rv d1">Des sites qui font venir des clients chez les <span class="rot grad"><span class="w" id="rw">artisans</span></span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lead rv d2">Je crée des sites vitrines pour les artisans et les commerçants. Vous voyez d'abord votre future page d'accueil, gratuitement. Vous ne payez que si elle vous plaît.</p>
+      <div class="cta rv d3">
+        <a class="btn p" href="#contact">Recevoir ma maquette gratuite <span class="ar">→</span></a>
+        <a class="btn g" href="#exemples">Voir des exemples</a>
+      </div>
+      <div class="stats rv d4">
+        <div><b>0 €</b><span>pour voir la maquette</span></div>
+        <div><b>400 – 700 €</b><span>le site complet</span></div>
+        <div><b>0 abonnement</b><span>le site est à vous</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="layer hp" data-d="10"><img src="img/ch-portrait.jpg" alt=""></div>
+      <div class="layer win w1" data-d="26"><div class="bar"><i></i><i></i><i></i><span>votre-entreprise.fr</span></div><img src="img/shot-demo-plombier-d.jpg" alt=""></div>
+      <div class="layer phone" data-d="40"><img src="img/shot-demo-paysagiste-m.jpg" alt=""></div>
+      <div class="layer tag" data-d="18"><i>✓</i>Maquette prête en quelques jours</div>
+      <div class="layer tag tag2" data-d="32"><i>↗</i>Demandes de devis complètes</div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<section class="sec" id="offre"><div class="wrap">
+  <p class="eyebrow rv">Pourquoi un site</p>
+  <h2 class="rv d1">Vos avis Google disent que vous êtes bon. <span class="grad">Votre site doit le montrer.</span></h2>
+  <p class="lead rv d2">Quand un client hésite entre deux artisans, il regarde les réalisations, les prestations et la zone d'intervention. Une fiche Google et une page Facebook ne suffisent pas à le convaincre.</p>
+  <div class="cmp">
+    <div class="box rv d2"><span class="lbl">Aujourd'hui</span><h3>Une fiche Google, une page Facebook</h3>
+      <ul><li><b>–</b>Vos plus beaux chantiers sont perdus au milieu des publications</li><li><b>–</b>Le client ne voit pas clairement vos prestations ni vos communes</li><li><b>–</b>Pour un devis, il doit vous appeler ou écrire sans rien préciser</li></ul></div>
+    <div class="box next rv d3"><span class="lbl">Avec votre site</span><h3>Une vitrine à votre nom, ouverte jour et nuit</h3>
+      <ul><li><b>✓</b>Une galerie de vos réalisations, classées par type de travaux</li><li><b>✓</b>Vos services et votre secteur, rédigés pour Google</li><li><b>✓</b>Un formulaire de devis qui vous envoie des demandes complètes</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <p class="eyebrow rv">Ce que vous obtenez</p>
+  <h2 class="rv d1">Tout ce qu'il faut. Rien de compliqué.</h2>
+  <div class="feat" id="feat">
+    <div class="f rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Pensé pour le téléphone</h3><p>La plupart de vos clients vous cherchent sur leur portable. Le site est conçu d'abord pour eux.</p></div>
+    <div class="f rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 5 5 3-3 5 5"/></svg></div><h3>Vos chantiers en grand</h3><p>Une galerie claire, avec vos photos recadrées et mises en valeur, même prises au téléphone.</p></div>
+    <div class="f rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Des demandes de devis complètes</h3><p>Type de travaux, commune, photo : vous savez de quoi il s'agit avant de rappeler.</p></div>
+    <div class="f rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Visible sur votre secteur</h3><p>Votre métier et vos communes d'intervention, écrits pour que Google vous comprenne.</p></div>
+    <div class="f rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>En règle</h3><p>Mentions légales et page de confidentialité rédigées avec vos informations.</p></div>
+    <div class="f rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 11-3-6.2M20 4v5h-5"/></svg></div><h3>À vous, sans abonnement</h3><p>Vous payez la création une fois. Le site et le nom de domaine sont à votre nom.</p></div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="exemples">
+  <div class="glow g1" style="left:auto;right:-200px;top:-200px"></div><div class="glow g3" style="left:-200px;bottom:-500px"></div>
+  <div class="wrap" style="position:relative">
+  <p class="eyebrow rv">Exemples</p>
+  <h2 class="rv d1">Deux sites de démo, <span class="grad">à tester tout de suite</span></h2>
+  <p class="lead rv d2">Je lance mon activité : plutôt que des références que je n'ai pas encore, voici deux sites complets pour des entreprises imaginaires. Ouvrez-les, testez-les sur votre téléphone.</p>
+  <div class="demos">
+    <a class="dm rv d2" href="demo-plombier.html"><div class="win tilt"><div class="bar"><i></i><i></i><i></i><span>votre-entreprise.fr</span></div><img src="img/shot-demo-plombier-d.jpg" alt="Page d'accueil du site de démonstration plombier"></div><h3>Plombier-chauffagiste</h3><p>Demande d'intervention en deux clics, services, réalisations, zone d'intervention.</p><span class="go">Ouvrir la démo <span class="ar">→</span></span></a>
+    <a class="dm rv d3" href="demo-paysagiste.html"><div class="win tilt"><div class="bar"><i></i><i></i><i></i><span>votre-entreprise.fr</span></div><img src="img/shot-demo-paysagiste-d.jpg" alt="Page d'accueil du site de démonstration paysagiste"></div><h3>Paysagiste</h3><p>Grandes photos, réalisations à filtrer par type de travaux, contrat d'entretien.</p><span class="go">Ouvrir la démo <span class="ar">→</span></span></a>
+  </div>
+  <p class="note">Entreprises, personnes et coordonnées fictives. Photos d'illustration libres de droits.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow rv">Pour qui</p>
+  <h2 class="rv d1">Pour les gens de métier</h2>
+  <p class="lead rv d2">Vous êtes sur les chantiers toute la journée. Je m'occupe de votre vitrine en ligne, sans jargon et sans réunions.</p>
+  <div class="pics">
+    <figure class="a rv"><img src="img/ch-menuisier.jpg" alt="Menuisier travaillant une pièce de bois" loading="lazy"><figcaption>Menuisiers</figcaption></figure>
+    <figure class="rv d1"><img src="img/ja-jardinier.jpg" alt="Jardinier souriant taillant un arbuste" loading="lazy"><figcaption>Jardiniers</figcaption></figure>
+    <figure class="rv d2"><img src="img/ch-plombier.jpg" alt="Technicien au travail dans son atelier" loading="lazy"><figcaption>Dépanneurs</figcaption></figure>
+    <figure class="rv d2"><img src="img/ch-jardinier.jpg" alt="Jardinier taillant des arbustes" loading="lazy"><figcaption>Paysagistes</figcaption></figure>
+    <figure class="rv d3"><img src="img/pl-hero.jpg" alt="Salle de bains rénovée" loading="lazy"><figcaption>Rénovation</figcaption></figure>
+  </div>
+  <p class="note">Photos d'illustration.</p>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <p class="eyebrow rv">Comment ça marche</p>
+  <h2 class="rv d1">Quatre étapes, tout à distance</h2>
+  <div class="steps">
+    <div class="track" id="track"><i></i></div>
+    <div class="s rv d1"><b>1</b><h3>La maquette offerte</h3><p>Je prépare votre page d'accueil avec votre nom, vos services et vos photos. Gratuit, sans engagement.</p></div>
+    <div class="s rv d2"><b>2</b><h3>Le devis</h3><p>Si elle vous plaît, je vous envoie un devis clair, poste par poste, dans la fourchette annoncée.</p></div>
+    <div class="s rv d3"><b>3</b><h3>La création</h3><p>Je réalise les autres pages. Vous relisez et demandez vos modifications.</p></div>
+    <div class="s rv d4"><b>4</b><h3>La mise en ligne</h3><p>Je vous accompagne pour publier le site sur votre propre nom de domaine.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="tarifs"><div class="wrap">
+  <p class="eyebrow rv">Tarifs</p>
+  <h2 class="rv d1">Un prix clair, annoncé avant de commencer</h2>
+  <div class="price">
+    <div class="pc rv d1"><span class="nm">Maquette</span><div class="amt">Gratuite</div><span class="sm">sans engagement</span>
+      <ul><li>Votre page d'accueil sur mesure</li><li>Avec votre nom, vos services, vos photos</li><li>Visible sur ordinateur et téléphone</li><li>Vous décidez ensuite, librement</li></ul>
+      <a class="btn p" href="#contact">La demander <span class="ar">→</span></a></div>
+    <div class="pc dk rv d2"><span class="badge">Tout compris</span><span class="nm">Site vitrine complet</span><div class="amt">400 – 700 €</div><span class="sm">payé une fois, selon le nombre de pages</span>
+      <ul><li>3 à 5 pages : accueil, services, réalisations, contact…</li><li>Galerie de réalisations</li><li>Formulaire de demande de devis</li><li>Référencement local de base</li><li>Mentions légales</li><li>Accompagnement à la mise en ligne</li></ul>
+      <a class="btn p" href="#contact">Commencer par la maquette <span class="ar">→</span></a></div>
+  </div>
+  <p class="note">Nom de domaine et hébergement en plus, à votre nom.</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap trust">
+  <div class="im rv"><img src="img/ch-laptop.jpg" alt="Artisan travaillant sur un ordinateur portable dans son atelier" loading="lazy"></div>
+  <div>
+    <p class="eyebrow rv">Pourquoi me faire confiance</p>
+    <h2 class="rv d1">Vous jugez sur pièce, <span class="grad">avant de payer quoi que ce soit</span></h2>
+    <p class="lead rv d2">Je démarre mon activité, et je préfère le dire franchement. C'est pour ça que la maquette est offerte : vous voyez concrètement votre futur site avant de prendre la moindre décision.</p>
+    <p class="lead rv d3">Je travaille à distance, partout en France, par email et par téléphone quand c'est plus simple.</p>
+  </div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap faq">
+  <p class="eyebrow rv">Questions</p>
+  <h2 class="rv d1">Questions fréquentes</h2>
+  <div style="margin-top:28px" class="rv d2">
+    <details><summary>La maquette est-elle vraiment gratuite ?<i>+</i></summary><p>Oui. Je prépare la page d'accueil de votre site à partir de vos informations publiques et de ce que vous m'envoyez. Si elle ne vous convient pas, vous ne devez rien.</p></details>
+    <details><summary>J'ai déjà Facebook et de bons avis Google. Pourquoi un site ?<i>+</i></summary><p>Facebook et Google Maps montrent que vous existez. Un site montre ce que vous savez faire : vos chantiers, vos prestations, votre secteur. C'est souvent ce qui décide un client qui hésite.</p></details>
+    <details><summary>Combien de temps faut-il ?<i>+</i></summary><p>La maquette arrive en quelques jours. Pour le site complet, nous fixons une date ensemble au moment du devis ; tout dépend surtout des photos et des textes à rassembler.</p></details>
+    <details><summary>Qui s'occupe de l'hébergement et du nom de domaine ?<i>+</i></summary><p>Ils sont à votre nom, pour que le site vous appartienne vraiment. Je vous explique quoi choisir et je vous accompagne pour la mise en ligne.</p></details>
+    <details><summary>Je n'ai pas de belles photos de mes chantiers.<i>+</i></summary><p>Quelques photos prises au téléphone suffisent pour démarrer. Je les recadre et les mets en valeur, et vous pourrez en ajouter au fil des chantiers.</p></details>
+    <details><summary>Vous déplacez-vous ?<i>+</i></summary><p>Non, je travaille à distance, partout en France. Tout se règle par email, et par téléphone quand c'est plus simple.</p></details>
+  </div>
+</div></section>
+
+<section class="sec contact" id="contact">
+  <div class="glow g1" style="left:-220px;top:-220px"></div><div class="glow g2" style="right:-200px;top:30%"></div>
+  <div class="wrap">
+  <div>
+    <p class="eyebrow rv" style="color:#ff8fa0">Contact</p>
+    <h2 class="rv d1">Recevez la maquette de <span class="grad">votre futur site</span></h2>
+    <p class="lead rv d2">Dites-moi qui vous êtes et ce que vous faites. Je reviens vers vous avec quelques questions, puis je prépare votre page d'accueil.</p>
+    <p class="lead rv d3">Ou écrivez-moi directement :<br><a class="mail" href="mailto:christophe.motor5@gmail.com">christophe.motor5@gmail.com</a></p>
+  </div>
+  <form id="f" class="rv d2" novalidate>
+    <div class="r2"><label>Votre nom<input id="nom" autocomplete="name"></label><label>Votre entreprise<input id="ent"></label></div>
+    <div class="r2"><label>Votre métier<input id="metier" placeholder="Plombier, paysagiste…"></label><label>Votre ville<input id="ville"></label></div>
+    <label>Votre page actuelle (Facebook, Google, ancien site…)<input id="lien" placeholder="Facultatif"></label>
+    <label>Votre message<textarea id="msg" placeholder="Ce que vous aimeriez sur votre site"></textarea></label>
+    <button class="btn p" type="submit" style="justify-self:start">Préparer mon email <span class="ar">→</span></button>
+    <div class="ok" id="ok">Votre messagerie s'ouvre avec le message prêt à envoyer. Si rien ne s'ouvre, écrivez simplement à christophe.motor5@gmail.com.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Christophe · Sites vitrines pour artisans et commerçants</span><span>Travail à distance, partout en France · Photos Pexels</span></div></footer>
+
+<script>
+{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // marquee
+  const trades=['Plombiers','Électriciens','Paysagistes','Menuisiers','Carreleurs','Garages','Coiffeurs','Traiteurs','Maçons','Couvreurs','Peintres','Boulangers'];
+  const row=trades.map(t=>`<span>${t}</span>`).join('');
+  document.getElementById('marq').innerHTML=row+row;
+  // rotating word
+  const words=['plombiers','paysagistes','menuisiers','électriciens','carreleurs','artisans'];
+  const rw=document.getElementById('rw');
+  if(!reduce){
+    let wi=words.length-1,ci=words[wi].length,del=true;
+    const tick=()=>{
+      const w=words[wi];
+      if(del){ci--;rw.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length;}setTimeout(tick,45);}
+      else{ci++;rw.textContent=words[wi].slice(0,ci);if(ci===words[wi].length){del=true;setTimeout(tick,1900);}else setTimeout(tick,85);}
+    };
+    setTimeout(tick,2200);
+  }
+  // nav + progress
+  const nav=document.getElementById('nav'),prog=document.getElementById('prog');
+  const onScroll=()=>{const y=window.scrollY;nav.classList.toggle('on',y>30);const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  const rvs=[...document.querySelectorAll('.rv,#track')];
+  rvs.forEach(el=>io.observe(el));
+  const catchUp=()=>{for(const el of rvs){if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight){el.classList.add('in');io.unobserve(el);}}};
+  addEventListener('scroll',catchUp,{passive:true});catchUp();
+  // hero parallax
+  const stage=document.getElementById('stage');
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    const hero=document.getElementById('top');
+    hero.addEventListener('mousemove',e=>{
+      const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      stage.querySelectorAll('.layer').forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${-x*d}px,${-y*d}px,0)`;});
+    });
+    hero.addEventListener('mouseleave',()=>stage.querySelectorAll('.layer').forEach(l=>l.style.transform=''));
+    // demo tilt
+    document.querySelectorAll('.dm').forEach(a=>{
+      const w=a.querySelector('.tilt');
+      a.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform=`rotateX(${-y*8}deg) rotateY(${x*10}deg) translateY(-6px)`;});
+      a.addEventListener('mouseleave',()=>w.style.transform='');
+    });
+    // feature spotlight
+    document.querySelectorAll('.f').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+  }
+  // contact
+  document.getElementById('f').addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    if(!v('nom')){document.getElementById('nom').focus();return;}
+    const body=`Bonjour Christophe,\n\nJe suis ${v('nom')}${v('ent')?', de '+v('ent'):''}${v('metier')?' ('+v('metier')+')':''}${v('ville')?' à '+v('ville'):''}.\n${v('lien')?'Ma page actuelle : '+v('lien')+'\n':''}\n${v('msg')}\n`;
+    document.getElementById('ok').style.display='block';
+    location.href='mailto:christophe.motor5@gmail.com?subject='+encodeURIComponent('Maquette pour '+(v('ent')||v('nom')))+'&body='+encodeURIComponent(body);
+  });
+}
+</script>
+</body>
+</html>
